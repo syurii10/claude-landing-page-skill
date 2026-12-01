@@ -1,0 +1,258 @@
+<title>Selvaro Evening Magnesium</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<!--
+Creative direction (from the brief only):
+Buyer: a busy 28-45 professional, phone in hand at 23:40, still replaying the day.
+One job: buy the 30-night pack.
+Brand world: the last hour before sleep. A dimmed bedside lamp (warm amber) against
+dusk indigo, a nightstand, the minutes counting down to lights-out. The supplement
+label itself (Supplement Facts panel, mg per serving) is the product-specific detail.
+Assumptions: no reviews yet, so proof is a marked placeholder. US label conventions.
+-->
+<style>
+/* Layout: asymmetric hero (copy left, wind-down dial right), then a narrow reading column with one wide label block. */
+:root{
+  --ground:#EDEFF5; --surface:#F8F9FC; --ink:#1B1F3A; --muted:#575D80;
+  --accent:#B8741F; --accent-ink:#FFFFFF; --line:#D2D6E4; --night:#262B52;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --s-1:.875rem; --s0:1rem; --s1:1.25rem; --s2:1.6rem; --s3:2.25rem; --s4:clamp(2.4rem,6vw,4.25rem);
+  --gap:clamp(1rem,3vw,2rem); --radius:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0F1229; --surface:#171B37; --ink:#E8E9F3; --muted:#A2A7C6;
+  --accent:#E2A253; --accent-ink:#1A1405; --line:#2B3056; --night:#0A0C1E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0F1229; --surface:#171B37; --ink:#E8E9F3; --muted:#A2A7C6;
+  --accent:#E2A253; --accent-ink:#1A1405; --line:#2B3056; --night:#0A0C1E; color-scheme:dark}
+
+body{background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:var(--s0);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:var(--s3);font-weight:800}
+h3{font-size:var(--s1);font-weight:600}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.demo{background:var(--night);color:#E8E9F3;font-size:var(--s-1);text-align:center;padding-block:.5rem}
+.demo .wrap{display:block}
+
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:var(--accent-ink);font-weight:600;
+  text-decoration:none;padding:.9rem 1.4rem;border-radius:999px;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.note{color:var(--muted);font-size:var(--s-1)}
+
+/* Hero */
+.hero{padding-block:clamp(2.5rem,7vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--gap);align-items:center}
+.hero h1{font-size:var(--s4);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-copy{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.hero-copy .lead{font-size:var(--s1);color:var(--muted);max-width:34ch}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.dial{width:100%;max-width:380px;justify-self:center}
+.dial .arc{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.4s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:150}}
+
+/* Sections */
+section{padding-block:clamp(2.5rem,6vw,4.5rem);border-top:1px solid var(--line)}
+.head{display:flex;flex-direction:column;gap:.6rem;max-width:40rem;margin-bottom:2rem}
+.head p{color:var(--muted)}
+.thoughts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.thought{font-family:var(--f-display);font-size:var(--s1);font-weight:400;padding-left:1rem;border-left:2px solid var(--line);min-width:0}
+.thought span{display:block;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);margin-bottom:.35rem}
+
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.timeline li{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.t-min{font-family:var(--f-mono);font-size:var(--s2);font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.timeline p{color:var(--muted)}
+
+/* Label block */
+.inside{display:grid;grid-template-columns:1fr minmax(0,380px);gap:calc(var(--gap)*1.5);align-items:start}
+.ingredients{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.ingredients p{color:var(--muted)}
+.facts{background:var(--surface);border:2px solid var(--ink);padding:1rem 1.1rem;font-size:var(--s-1);font-variant-numeric:tabular-nums}
+.facts h3{font-family:var(--f-body);font-weight:800;font-size:1.7rem;letter-spacing:-.01em;border-bottom:1px solid var(--ink);padding-bottom:.25rem}
+.facts table{width:100%;border-collapse:collapse}
+.facts td,.facts th{padding:.3rem 0;text-align:left;border-bottom:1px solid var(--line)}
+.facts .r{text-align:right}
+.facts .thick{border-bottom:6px solid var(--ink)}
+.facts .med{border-bottom:3px solid var(--ink)}
+.facts small{display:block;margin-top:.5rem;color:var(--muted);line-height:1.45}
+
+.placeholder{border:2px dashed var(--line);border-radius:var(--radius);padding:1.5rem;color:var(--muted);max-width:40rem}
+
+/* Offer */
+.offer{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);max-width:760px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.plan.main{border:2px solid var(--accent)}
+.price{font-family:var(--f-display);font-size:var(--s3);font-weight:800;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--f-body);font-size:var(--s0);font-weight:400;color:var(--muted)}
+.plan ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.plan .btn{justify-content:center;margin-top:auto}
+.plan .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+
+/* FAQ */
+.faq{max-width:44rem;display:flex;flex-direction:column}
+.faq details{border-bottom:1px solid var(--line);padding-block:1rem}
+.faq summary{cursor:pointer;font-weight:600;font-size:var(--s1);list-style-position:outside}
+.faq details p{margin-top:.6rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:var(--s-1)}
+footer .wrap{display:flex;flex-direction:column;gap:.75rem}
+.disclaimer{border:1px solid var(--line);padding:.75rem 1rem;border-radius:8px;max-width:44rem}
+
+@media (max-width:760px){
+  .hero .wrap,.inside,.offer{grid-template-columns:1fr}
+  .thoughts,.timeline{grid-template-columns:1fr}
+  .dial{max-width:260px;order:-1}
+}
+@media (prefers-reduced-motion:reduce){
+  .dial .arc{animation:none;stroke-dashoffset:150}
+  .btn{transition:none}
+}
+</style>
+
+<div class="demo"><div class="wrap">Concept page for a fictional brand, built by Claude from a text brief using a custom skill.</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Selvaro · Evening Magnesium</span>
+      <h1>Let the day end <em>before</em> you do.</h1>
+      <p class="lead">Two capsules an hour before bed help your mind slow down, so lights-out feels like rest instead of a replay.</p>
+      <div class="cta-row">
+        <a class="btn" href="#offer">Get the 30-night pack · $29</a>
+        <span class="note">30-night money-back guarantee</span>
+      </div>
+    </div>
+
+    <svg class="dial" viewBox="0 0 300 300" role="img" aria-label="Wind-down dial counting the 60 minutes before sleep">
+      <circle cx="150" cy="150" r="118" fill="none" style="stroke:var(--line)" stroke-width="14"/>
+      <circle class="arc" cx="150" cy="150" r="118" fill="none" style="stroke:var(--accent)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 150 150)"/>
+      <g style="fill:var(--muted)" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">
+        <text x="150" y="20">−60</text><text x="282" y="154">−45</text><text x="150" y="290">−30</text><text x="18" y="154">−15</text>
+      </g>
+      <circle cx="150" cy="138" r="34" style="fill:var(--accent)" opacity=".18"/>
+      <path d="M163 112a30 30 0 1 0 0 52a24 24 0 1 1 0-52z" style="fill:var(--accent)"/>
+      <text x="150" y="200" text-anchor="middle" style="fill:var(--ink)" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="26">22:30</text>
+      <text x="150" y="222" text-anchor="middle" style="fill:var(--muted)" font-family="Figtree, sans-serif" font-size="13">take 2 capsules</text>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Sound familiar?</span>
+        <h2>Your body is in bed. Your head is still at work.</h2>
+      </div>
+      <div class="thoughts">
+        <p class="thought"><span>23:41</span>"Did I reply to that email?"</p>
+        <p class="thought"><span>00:12</span>"Tomorrow's deck still needs the numbers."</p>
+        <p class="thought"><span>00:58</span>"If I fall asleep now I get five hours."</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">The evening routine</span>
+        <h2>One hour, three steps.</h2>
+        <p>Selvaro works with a simple wind-down, not instead of it.</p>
+      </div>
+      <ol class="timeline">
+        <li><span class="t-min">−60 min</span><h3>Take two capsules</h3><p>With water, after dinner. Magnesium and glycine need time to absorb.</p></li>
+        <li><span class="t-min">−30 min</span><h3>Dim the lights</h3><p>Phone on the charger, away from the bed. L-theanine supports calm focus as the room gets darker.</p></li>
+        <li><span class="t-min">0 min</span><h3>Lights out</h3><p>No hangover feeling in the morning: there is no melatonin and no sedatives in the formula.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap inside">
+      <div class="ingredients">
+        <div class="head" style="margin-bottom:0">
+          <span class="eyebrow">What's inside</span>
+          <h2>Three ingredients. Nothing to hide.</h2>
+        </div>
+        <div><h3>Magnesium bisglycinate</h3><p>A gentle, well-absorbed form of magnesium that is easy on the stomach.</p></div>
+        <div><h3>L-theanine</h3><p>An amino acid found in green tea, known for supporting a relaxed state without drowsiness.</p></div>
+        <div><h3>Glycine</h3><p>An amino acid that supports a normal evening drop in body temperature.</p></div>
+      </div>
+
+      <div class="facts" aria-label="Supplement Facts">
+        <h3>Supplement Facts</h3>
+        <table>
+          <tr><td colspan="2">Serving Size 2 Capsules</td></tr>
+          <tr class="thick"><td colspan="2">Servings Per Container 30</td></tr>
+          <tr class="med"><th>Amount Per Serving</th><th class="r">% Daily Value</th></tr>
+          <tr><td>Magnesium (as magnesium bisglycinate) 150 mg</td><td class="r">36%</td></tr>
+          <tr><td>L-Theanine 100 mg</td><td class="r">†</td></tr>
+          <tr class="thick"><td>Glycine 500 mg</td><td class="r">†</td></tr>
+        </table>
+        <small>† Daily Value not established.<br>Other ingredients: hypromellose (vegan capsule), rice flour.</small>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Reviews</span>
+        <h2>What customers say</h2>
+      </div>
+      <div class="placeholder">Placeholder: real customer reviews go here after launch. The brief had no reviews, so none were invented.</div>
+    </div>
+  </section>
+
+  <section id="offer">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Start tonight</span>
+        <h2>Try 30 nights. Keep it only if it helps.</h2>
+      </div>
+      <div class="offer">
+        <div class="plan main">
+          <h3>Subscribe</h3>
+          <p class="price">$24 <small>/ 30 nights</small></p>
+          <ul><li>Ships every 30 days, skip or cancel any time</li><li>Free shipping</li><li>30-night money-back guarantee</li></ul>
+          <a class="btn" href="#offer">Subscribe for $24</a>
+        </div>
+        <div class="plan">
+          <h3>One pack</h3>
+          <p class="price">$29 <small>/ 30 nights</small></p>
+          <ul><li>60 capsules, one-time order</li><li>30-night money-back guarantee</li></ul>
+          <a class="btn ghost" href="#offer">Get the 30-night pack</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Questions</span><h2>Before you order</h2></div>
+      <div class="faq">
+        <details><summary>Will I feel groggy in the morning?</summary><p>The formula has no melatonin and no sedatives, so most people feel normal in the morning. Start with the suggested two capsules.</p></details>
+        <details><summary>How soon will I notice a difference?</summary><p>Some people notice it in the first week, for others it takes longer. That is why the guarantee covers all 30 nights.</p></details>
+        <details><summary>Can I take it with other supplements or medication?</summary><p>Check with your doctor or pharmacist first, especially if you take medication or other magnesium products.</p></details>
+        <details><summary>Is it vegan?</summary><p>Yes. The capsule is made from hypromellose, a plant-based material.</p></details>
+        <details><summary>How does the guarantee work?</summary><p>If it does not help within 30 nights, write to support and you get a full refund, even if the pack is empty.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disclaimer">These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Not for use during pregnancy or breastfeeding without medical advice.</p>
+    <p>Selvaro is a fictional brand created for a design demo.</p>
+  </div>
+</footer>
